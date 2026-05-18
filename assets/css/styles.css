@@ -1,0 +1,1491 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+
+/* ========================================
+   CSS VARIABLES
+   ======================================== */
+:root {
+  /* Colors */
+  --color-primary: #339bd6;
+  --color-secondary: #84c04e;
+  --color-background: #f5f5f5;
+  --color-text-primary: #000000;
+  --color-text-secondary: #666666;
+  --color-white: #ffffff;
+  --color-border: #e0e0e0;
+  --color-teal-accent: #4a9b8e;
+  --color-light-teal: #eaf3f2;
+
+  /* Typography */
+  --font-body: "Inter", sans-serif;
+  --font-poppins: "Poppins", sans-serif;
+
+  /* Shadows */
+  --shadow-card: 0 2px 15px rgba(0, 0, 0, 0.08);
+  --shadow-card-hover: 0 8px 25px rgba(0, 0, 0, 0.12);
+  --shadow-button: 0 4px 12px rgba(34, 255, 152, 0.3);
+
+  /* Radius */
+  --radius-lg: 12px;
+  --radius-md: 8px;
+  --radius-sm: 4px;
+  --radius-pill: 30px;
+}
+
+/* ========================================
+   BASE STYLES & RESET
+   ======================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+/* ========================================
+   TYPOGRAPHY & FONT UTILITIES
+   ======================================== */
+.poppins-thin {
+  font-family: var(--font-poppins);
+  font-weight: 100;
+  font-style: normal;
+}
+
+.poppins-extralight {
+  font-family: var(--font-poppins);
+  font-weight: 200;
+  font-style: normal;
+}
+
+.poppins-light {
+  font-family: var(--font-poppins);
+  font-weight: 300;
+  font-style: normal;
+}
+
+.section-title {
+  font-size: 2.625rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.section-divider,
+.decorative_accent_bar {
+  height: 17px;
+  background-color: var(--color-secondary);
+  border-radius: 13px;
+}
+
+.section-divider {
+  width: 150px;
+}
+
+.decorative_accent_bar {
+  width: 220px;
+  margin: 0 auto 10px;
+}
+
+/* ========================================
+   BOOTSTRAP OVERRIDES
+   ======================================== */
+
+/* Buttons */
+.btn-primary {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-white);
+  font-weight: 500;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: #228ccaff;
+  border-color: #228ccaff;
+}
+
+.btn-secondary {
+  background-color: var(--color-secondary);
+  border-color: var(--color-secondary);
+  color: var(--color-white);
+  font-weight: 500;
+  box-shadow: var(--shadow-button);
+}
+
+.btn-secondary:hover,
+.btn-secondary:focus {
+  background-color: #2a9400;
+  border-color: #2a9400;
+}
+
+/* Text Colors */
+.text-primary {
+  color: var(--color-primary) !important;
+}
+
+.text-secondary {
+  color: var(--color-secondary) !important;
+}
+
+.text-muted {
+  color: var(--color-text-secondary) !important;
+}
+
+.fw-semibold {
+  font-weight: 600 !important;
+}
+
+/* Background Colors */
+.bg-primary {
+  background-color: var(--color-primary) !important;
+}
+
+.bg-secondary {
+  background-color: var(--color-secondary) !important;
+}
+
+.bg-light-teal {
+  background-color: var(--color-light-teal);
+}
+
+/* ========================================
+   ACCORDION COMPONENTS
+   ======================================== */
+.accordion-button {
+  background: white;
+  border: none;
+  padding: 1.25rem;
+  position: relative;
+}
+
+.accordion-button:not(.collapsed) {
+  background: white;
+  box-shadow: none;
+}
+
+.accordion-button:focus {
+  box-shadow: none;
+  border: none;
+}
+
+.accordion-button::after {
+  display: none;
+}
+
+.accordion-button::before {
+  content: "";
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 8px solid #333;
+  position: absolute;
+  right: 30px;
+  top: 50%;
+  transform: translateY(-50%);
+  transition: transform 0.3s ease;
+}
+
+.accordion-button:not(.collapsed)::before {
+  transform: translateY(-50%) rotate(180deg);
+}
+
+.accordion-body {
+  background-color: var(--color-light-teal);
+  padding: 1.5rem;
+}
+
+/* ========================================
+   HEADER & NAVIGATION
+   ======================================== */
+header.sticky-top {
+  z-index: 1030;
+}
+
+.navbar {
+  padding: 1rem 0;
+}
+
+.navbar-brand img {
+  max-height: 30px;
+  width: auto;
+}
+
+.nav-link {
+  color: var(--color-text-primary);
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.nav-link:hover,
+.nav-link:focus {
+  color: var(--color-primary);
+}
+
+.btn-start-here {
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* ========================================
+   HERO SECTION
+   ======================================== */
+.hero-section {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 100vh;
+  position: relative;
+}
+
+.hero-overlay > img {
+  width: 100%;
+  height: 70vh;
+  position: absolute;
+  background-size: cover;
+  object-fit: cover;
+}
+
+.badge-container {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.badge-container p {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-secondary);
+}
+
+.dot-separator {
+  width: 8px;
+  height: 8px;
+  background-color: var(--color-secondary);
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.start-journey {
+  transform: translateY(170px);
+}
+
+.start-journey p {
+  font-family: var(--font-poppins);
+  color: #000000;
+  max-width: 600px;
+  margin: 0 auto;
+  font-size: 1.25rem;
+}
+
+.start-journey p > span {
+  font-weight: 700;
+}
+
+.btn-start-journey {
+  font-size: 1.5rem;
+  font-weight: 500;
+  box-shadow: 0 4px 12px rgba(34, 156, 255, 0.3);
+  margin-top: 3rem;
+  padding: 20px;
+}
+
+/* ========================================
+   CUSTOMER JOURNEY SECTION
+   ======================================== */
+
+/* Main Journey Container */
+.alfa-hubs-customer-journey-section {
+  padding: 60px 0;
+  background-color: #fff;
+}
+
+.journey-heading-primary {
+  text-align: center;
+  color: var(--color-primary);
+  font-size: 34px;
+  font-weight: 800;
+  margin-bottom: 50px;
+}
+
+.journey-main-wrapper {
+  max-width: 15rem;
+  margin: 0 auto;
+  position: relative;
+}
+
+.journey-flow-container {
+  position: relative;
+  min-height: 530px;
+  background: transparent;
+  border-radius: 8px;
+}
+
+.journey-path-svg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 1;
+}
+
+/* Journey Stage Items */
+.stage-item-wrapper {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  z-index: 2;
+  transform: translate(-50%, -50%);
+  width: 83px;
+  text-align: center;
+}
+
+.stage-icon-box {
+  width: 30px;
+  height: 30px;
+  background: var(--color-primary);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+.stage-icon-box > i {
+  color: white;
+  font-size: 15px;
+}
+
+.stage-icon-svg {
+  width: 25px;
+  height: 38px;
+  fill: #fff;
+  opacity: 0.95;
+}
+
+.stage-label-text {
+  font-weight: 800;
+  color: var(--dark);
+  font-size: 10px;
+  line-height: 1.15;
+  letter-spacing: 0.2px;
+}
+
+/* Stage Positions - Mobile First */
+.stage-compliance {
+  background-color: white;
+  left: 25%;
+  top: 5%;
+}
+
+.stage-discovery {
+  background-color: white;
+  left: 75%;
+  top: 20%;
+}
+
+.stage-tech {
+  background-color: white;
+  left: 5%;
+  top: 32%;
+}
+
+.stage-inbound {
+  background-color: white;
+  left: 40%;
+  top: 50%;
+}
+
+.stage-putaway {
+  background-color: white;
+  left: 75.5%;
+  top: 70%;
+}
+
+.stage-contracting {
+  background-color: white;
+  left: 4%;
+  top: 75%;
+}
+
+.stage-run {
+  background-color: white;
+  left: 80%;
+  top: 95%;
+}
+
+/* Details Button */
+.details-trigger-btn,
+.demonstration-trigger-button {
+  background: var(--color-secondary);
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(132, 192, 78, 0.4);
+  transition: all 0.3s ease;
+}
+
+.details-trigger-btn {
+  position: absolute;
+  left: 0%;
+  bottom: -25px;
+  z-index: 3;
+  padding: 8px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.demonstration-trigger-button {
+  padding: 15px 40px;
+  font-size: 18px;
+}
+
+.details-trigger-btn:hover,
+.demonstration-trigger-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(132, 192, 78, 0.5);
+}
+
+/* Customer Display Toggle */
+.Customer_web {
+  display: none !important;
+}
+
+.Customer_phone {
+  display: block !important;
+  position: absolute;
+  width: 80%;
+  height: auto;
+  background-size: cover;
+  object-fit: cover;
+}
+
+/* ========================================
+   JOURNEY MODAL
+   ======================================== */
+.journey-details-modal .modal-dialog {
+  max-width: 95%;
+}
+
+.journey-details-modal .modal-content {
+  border-radius: 24px;
+  border: none;
+  background-color: #e8e8e8;
+  padding: 24px 28px;
+  overflow: hidden;
+}
+
+.journey-details-modal .modal-header {
+  border: none;
+  padding: 30px 30px 20px;
+  background-color: transparent;
+}
+
+.journey-details-modal .modal-body {
+  padding: 20px 30px 60px;
+}
+
+.journey-details-modal .btn-close {
+  width: 28px;
+  height: 28px;
+  background: transparent;
+  border: none;
+  position: relative;
+  opacity: 1;
+  padding: 0;
+}
+
+.journey-details-modal .btn-close::before,
+.journey-details-modal .btn-close::after {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 2px;
+  background-color: #ff5722;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.journey-details-modal .btn-close::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+/* Timeline in Modal */
+.modal-timeline-container {
+  position: relative;
+  padding: 20px 10px 40px;
+}
+
+.timeline-horizontal-line {
+  height: 4px;
+  background: transparent;
+  position: relative;
+  margin: 48px 50px;
+  border-radius: 6px;
+  z-index: 1;
+}
+
+.timeline-steps-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 60px;
+  position: relative;
+  margin-top: 12px;
+  z-index: 2;
+}
+
+.timeline-step-card,
+.timeline-step-card-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 6px;
+}
+
+.timeline-step-card {
+  flex-direction: column-reverse;
+}
+
+.step-number-badge {
+  width: 64px;
+  height: 64px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 28px;
+  color: #fff;
+  margin-bottom: 20px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+  position: relative;
+  z-index: 3;
+}
+
+.badge-teal {
+  background: var(--color-secondary);
+}
+
+.badge-orange {
+  background: var(--color-primary);
+}
+
+.step-title-text {
+  font-weight: 800;
+  font-size: 18px;
+  color: #1a1a1a;
+  margin-bottom: 12px;
+  line-height: 1.3;
+}
+
+.step-description-text {
+  color: #4a4a4a;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Progress Track */
+.horizontal-progress-track {
+  position: absolute;
+  top: 21rem;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background-color: transparent;
+  z-index: 1;
+  display: none;
+}
+
+.progress-line-segment {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  background-color: #d0d0d0;
+}
+
+.segment-one-section {
+  left: 12.5%;
+  width: 12.5%;
+}
+.segment-two-section {
+  left: 25%;
+  width: 12.5%;
+}
+.segment-three-section {
+  left: 37.5%;
+  width: 12.5%;
+}
+.segment-four-section {
+  left: 50%;
+  width: 12.5%;
+}
+.segment-five-section {
+  left: 62.5%;
+  width: 12.5%;
+}
+.segment-six-section {
+  left: 75%;
+  width: 12.5%;
+}
+
+.progress-indicator-dot {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+}
+
+.teal-dot-marker {
+  background-color: var(--color-secondary);
+}
+
+.orange-dot-marker {
+  background-color: var(--color-primary);
+}
+
+.dot-position-one {
+  left: 12.5%;
+}
+.dot-position-two {
+  left: 25%;
+}
+.dot-position-three {
+  left: 37.5%;
+}
+.dot-position-four {
+  left: 50%;
+}
+.dot-position-five {
+  left: 62.5%;
+}
+.dot-position-six {
+  left: 75%;
+}
+.dot-position-seven {
+  left: 87.5%;
+}
+
+.secondary-row-offset {
+  margin-top: 0;
+}
+
+/* ========================================
+   FEATURES SECTION
+   ======================================== */
+.feature-card {
+  transition: transform 0.3s ease;
+}
+
+.feature-icon {
+  width: 80px;
+  height: 80px;
+  background-color: var(--color-secondary);
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-white);
+  transition: transform 0.3s ease;
+}
+
+.feature-card:hover .feature-icon {
+  transform: scale(1.1);
+}
+
+.feature-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  line-height: 1.3;
+}
+
+/* ========================================
+   GROWTH PARTNERS SECTION
+   ======================================== */
+.partnership_heading_text {
+  font-size: 42px;
+  font-weight: 700;
+  color: var(--color-primary);
+  text-align: center;
+  margin-bottom: 80px;
+}
+
+.brand_logos_container_grid {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 150px;
+  flex-wrap: wrap;
+  margin: 0 auto;
+}
+
+.individual_logo_placeholder {
+  width: 240px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+}
+
+.logo_image_element {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+/* ========================================
+   STRATEGY SECTION
+   ======================================== */
+.unifamtrade-strategy-content-row {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.unifamtrade-strategy-left-column {
+  padding-right: 30px;
+}
+
+.unifamtrade-strategy-title {
+  text-align: left;
+}
+
+.strategy-title {
+  display: flex !important;
+  align-content: center;
+  justify-content: flex-start;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.strategy-title > .decorative_accent_bar {
+  width: 165px;
+  height: 17px;
+  margin: 0 10px 0 0;
+}
+
+.unifamtrade-strategy-item {
+  width: 76%;
+  background: white;
+  border-radius: 38px;
+  margin-bottom: 20px;
+  overflow: hidden;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+}
+
+.unifamtrade-strategy-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px;
+  background: white;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.unifamtrade-strategy-header:hover {
+  background-color: var(--color-background);
+}
+
+.unifamtrade-strategy-label {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.unifamtrade-strategy-content {
+  padding: 0 25px 25px;
+  background-color: transparent;
+  box-shadow: none;
+  display: none;
+}
+
+.unifamtrade-strategy-expanded .unifamtrade-strategy-content {
+  display: block;
+}
+
+.unifamtrade-strategy-text {
+  margin: 0;
+  padding-top: 10px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #333;
+}
+
+.unifamtrade-chevron-icon {
+  width: 12px;
+  height: 12px;
+  border-right: 2px solid #000000;
+  border-bottom: 2px solid #000000;
+  transform: rotate(45deg);
+  transition: transform 0.3s ease;
+}
+
+.unifamtrade-chevron-up {
+  transform: rotate(-135deg);
+  margin-top: 3px;
+}
+
+/* Strategy Right Column */
+.unifamtrade-strategy-right-column {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 30px;
+  margin-top: 40px;
+}
+
+.unifamtrade-strategy-visual-container {
+  position: relative;
+  width: 100%;
+  max-width: 650px;
+  aspect-ratio: 16/10;
+}
+
+.unifamtrade-years-badge {
+  position: absolute;
+  color: var(--color-primary);
+  bottom: -8%;
+  left: 5%;
+  background: var(--color-secondary);
+  padding: 5px 15px;
+  border-radius: 15px;
+  z-index: 4;
+  box-shadow: 0 6px 20px rgba(132, 192, 78, 0.3);
+}
+
+.unifamtrade-plus-symbol {
+  font-size: 42px;
+  font-weight: 800;
+  color: white;
+  line-height: 1;
+  text-align: center;
+}
+
+.unifamtrade-years-text {
+  font-size: 20px;
+  font-weight: 700;
+  color: white;
+  text-align: center;
+  margin-top: 5px;
+}
+
+/* ========================================
+   SERVICES SECTION
+   ======================================== */
+.unifamtrade-services-section {
+  padding: 80px 0;
+  background-color: #f8f9fa;
+}
+
+.unifamtrade-section-heading {
+  font-size: 2.625rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.unifamtrade-service-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  align-items: center;
+}
+
+.unifamtrade-service-image {
+  display: flex;
+  width: 100%;
+  height: 250px;
+  overflow: hidden;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  align-items: center;
+}
+
+.unifamtrade-service-image img {
+  border-radius: 20px;
+  width: 90%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.unifamtrade-service-card:hover .unifamtrade-service-image img {
+  transform: scale(1.1);
+}
+
+.unifamtrade-service-content {
+  position: relative;
+  padding: 30px 25px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  align-content: center;
+  flex-wrap: wrap;
+}
+
+.unifamtrade-service-title {
+  color: var(--color-secondary);
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.unifamtrade-service-description {
+  color: #333;
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 20px;
+  flex: 1;
+}
+
+.unifamtrade-read-more {
+  background: var(--color-primary);
+  color: #fff;
+  padding: 12px 30px;
+  border-radius: 25px;
+  text-decoration: none;
+  display: inline-block;
+  font-weight: 500;
+  transition: background 0.3s ease;
+  align-self: center;
+}
+
+.unifamtrade-read-more:hover {
+  background: #228ccaff;
+  color: #fff;
+  text-decoration: none;
+}
+
+/* Logistics Card */
+.logistics-wrapper-outer {
+  margin-top: -40px;
+}
+
+.logistics-card-container {
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  padding: 35px 40px 0;
+  max-width: 480px;
+  width: 100%;
+  position: relative;
+}
+
+.logistics-heading-primary {
+  color: var(--color-secondary);
+  font-size: 27px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 28px;
+  line-height: 1.2;
+}
+
+.logistics-description-text {
+  color: #000000;
+  font-size: 15px;
+  font-weight: 400;
+  text-align: center;
+  line-height: 1.6;
+  margin-bottom: 48px;
+}
+
+.logistics-button-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: -28px;
+  position: relative;
+  z-index: 2;
+}
+
+.logistics-cta-button {
+  transform: translateY(20px);
+  background: var(--color-primary);
+  color: #ffffff;
+  border: none;
+  border-radius: 50px;
+  padding: 8px 40px;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 20px var(--color-primary);
+  transition: all 0.3s ease;
+}
+
+.logistics-cta-button:hover {
+  background: var(--color-primary);
+  box-shadow: 0 12px 28px var(--color-primary);
+  transform: translateY(-2px);
+}
+
+/* ========================================
+   WHY US SECTION
+   ======================================== */
+.why-us-item {
+  border: none !important;
+  background-color: var(--color-white);
+  margin-bottom: 1rem;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+.why-us-item .accordion-button {
+  gap: 30px;
+  background: white !important;
+  border: none !important;
+  padding: 1.25rem 1.5rem;
+  position: relative;
+  box-shadow: none !important;
+  border-radius: var(--radius-lg) !important;
+}
+
+.why-us-item .accordion-button:focus {
+  box-shadow: none !important;
+  border: none !important;
+}
+
+.why-us-item .accordion-button:not(.collapsed) {
+  background: white !important;
+  box-shadow: none !important;
+}
+
+.why-us-item .accordion-button::after {
+  display: none;
+}
+
+.why-us-item .accordion-button::before {
+  content: "";
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 8px solid #333;
+  position: absolute;
+  right: 30px;
+  top: 50%;
+  transform: translateY(-50%);
+  transition: transform 0.3s ease;
+}
+
+.why-us-item .accordion-button:not(.collapsed)::before {
+  transform: translateY(-50%) rotate(180deg);
+}
+
+.why-us-icon {
+  width: 60px;
+  height: 60px;
+  background-color: var(--color-primary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-left: 1rem;
+}
+
+.why-us-icon i {
+  color: var(--color-secondary);
+  font-size: 1.5rem;
+}
+
+/* ========================================
+   CONTACT SECTION
+   ======================================== */
+.contact-input {
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.contact-input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 0.2rem rgba(51, 155, 214, 0.25);
+}
+
+.contact-input::placeholder {
+  color: #999;
+}
+
+/* ========================================
+   FOOTER
+   ======================================== */
+footer {
+  background-color: var(--color-primary);
+}
+
+footer a {
+  transition: color 0.3s ease;
+}
+
+footer a:hover {
+  color: var(--color-secondary) !important;
+}
+
+.copyrights-unfam {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.ditels-unfam {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: flex-end;
+  align-items: flex-end;
+}
+
+/* Social Icons */
+.alfahubs-social-icons-container,
+.unifamtrade-social-icons-container {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.alfahubs-social-icon-link,
+.unifamtrade-social-icon-link {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 45px;
+  height: 45px;
+  background-color: rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  color: #ffffff;
+  font-size: 20px;
+}
+
+.alfahubs-social-icon-link:hover,
+.unifamtrade-social-icon-link:hover {
+  background-color: var(--color-secondary);
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(132, 192, 78, 0.4);
+  color: #ffffff;
+}
+
+.alfahubs-social-icon-link i,
+.unifamtrade-social-icon-link i {
+  transition: transform 0.3s ease;
+}
+
+.alfahubs-social-icon-link:hover i,
+.unifamtrade-social-icon-link:hover i {
+  transform: scale(1.1);
+}
+
+/* Legacy Social Icons */
+.unifamtrade-social-icon {
+  width: 35px;
+  height: 35px;
+  background-color: rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  transition: background-color 0.3s;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.unifamtrade-social-icon:hover {
+  background-color: rgba(34, 255, 152, 0.3);
+}
+
+/* ========================================
+   RESPONSIVE MEDIA QUERIES
+   ======================================== */
+
+/* Small Devices (≥576px) */
+@media (min-width: 576px) {
+  .section-title {
+    font-size: 2.625rem;
+  }
+
+  .hero-section h1 {
+    font-size: 3rem;
+  }
+}
+
+/* Medium Devices (≥768px) */
+@media (min-width: 768px) {
+  /* Customer Journey Display Toggle */
+  .Customer_web {
+    display: block !important;
+  }
+
+  .Customer_phone {
+    display: none !important;
+  }
+
+  /* Journey Main Wrapper */
+  .journey-main-wrapper {
+    max-width: 35rem;
+  }
+
+  .journey-flow-container {
+    min-height: 305px;
+  }
+
+  /* Stage Positions - Tablet */
+  .stage-compliance {
+    left: 0%;
+    top: 25%;
+  }
+
+  .stage-discovery {
+    left: 22%;
+    top: 10%;
+  }
+
+  .stage-tech {
+    left: 30%;
+    top: 70%;
+  }
+
+  .stage-inbound {
+    left: 62%;
+    top: 5%;
+  }
+
+  .stage-putaway {
+    left: 74.5%;
+    top: 35%;
+  }
+
+  .stage-contracting {
+    left: 85%;
+    top: 75%;
+  }
+
+  .stage-run {
+    left: 102%;
+    top: 20%;
+  }
+
+  .stage-icon-svg {
+    width: 25px;
+    height: 38px;
+  }
+
+  .stage-icon-box {
+    width: 45px;
+    height: 45px;
+  }
+
+  .stage-icon-box > i {
+    font-size: 25px;
+  }
+
+  .details-trigger-btn {
+    left: -5%;
+    bottom: -28px;
+    padding: 8px 18px;
+  }
+
+  /* Timeline Grid */
+  .timeline-steps-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 50px 40px;
+  }
+}
+
+/* Large Devices (≥992px) */
+@media (min-width: 992px) {
+  .hero-section h1 {
+    font-size: 3.75rem;
+  }
+
+  .navbar-nav .nav-link {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .navbar-expand-lg .navbar-collapse {
+    display: flex !important;
+    flex-basis: auto;
+  }
+
+  .badge-container p {
+    font-size: 1.75rem;
+    font-weight: 700;
+  }
+
+  .unifamtrade-years-badge {
+    bottom: 1%;
+    left: 5%;
+    padding: 25px 35px;
+  }
+
+  .stage-icon-box > i {
+    font-size: 30px;
+  }
+
+  /* Timeline Grid */
+  .timeline-steps-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+  }
+
+  .horizontal-progress-track {
+    display: block;
+  }
+
+  .secondary-row-offset {
+    margin-top: 145px;
+  }
+
+  .btn-start-journey {
+    font-size: 2.5rem;
+    padding: 20px;
+  }
+
+  .start-journey {
+    transform: translateY(140px);
+  }
+
+  .stage-icon-box {
+    width: 45px;
+    height: 45px;
+  }
+
+  .stage-item-wrapper {
+    width: 170px;
+  }
+
+  .stage-label-text {
+    font-size: 13px;
+  }
+}
+
+/* Extra Large Devices (≥1200px) */
+@media (min-width: 1200px) {
+  /* Journey Main Wrapper */
+  .journey-main-wrapper {
+    max-width: 1180px;
+  }
+
+  .journey-flow-container {
+    min-height: 520px;
+  }
+
+  /* Stage Positions - Desktop */
+  .stage-compliance {
+    left: 0%;
+    top: 37%;
+  }
+
+  .stage-discovery {
+    left: 25%;
+    top: 20%;
+  }
+
+  .stage-tech {
+    left: 35%;
+    top: 87%;
+  }
+
+  .stage-inbound {
+    left: 55%;
+    top: 12%;
+  }
+
+  .stage-putaway {
+    left: 76.5%;
+    top: 33%;
+  }
+
+  .stage-contracting {
+    left: 85%;
+    top: 86%;
+  }
+
+  .stage-run {
+    left: 99%;
+    top: 10%;
+  }
+
+  .stage-icon-box {
+    width: 72px;
+    height: 72px;
+  }
+
+  .stage-icon-svg {
+    width: 38px;
+    height: 38px;
+  }
+
+  .details-trigger-btn {
+    left: 0%;
+    bottom: -20px;
+    padding: 12px 28px;
+  }
+
+  /* Contact Form */
+  .contact-form {
+    max-width: 1260px;
+  }
+
+  /* Accordion Body */
+  .accordion-body {
+    padding: 35px;
+  }
+
+  /* Logistics Card */
+  .logistics-card-container {
+    padding: 60px 40px 0;
+  }
+
+  .logistics-heading-primary {
+    font-size: 32px;
+  }
+
+  .logistics-description-text {
+    font-size: 18px;
+  }
+
+  .logistics-cta-button {
+    padding: 16px 48px;
+  }
+
+  /* Modal */
+  .journey-details-modal .modal-dialog {
+    max-width: 1400px;
+  }
+
+  /* Timeline Grid */
+  .timeline-steps-grid {
+    display: flex;
+    gap: 40px;
+  }
+}
