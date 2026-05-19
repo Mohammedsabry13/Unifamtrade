@@ -1,5 +1,8 @@
 /**
  * ALFA HUBS - CUSTOM JAVASCRIPT
+ * @author Mohammed Sabry (Mohammedsabry13)
+ * @github https://github.com/Mohammedsabry13
+ * @copyright 2026 Mohammed Sabry. All rights reserved.
  * Pure JavaScript with Bootstrap 5
  */
 
@@ -68,16 +71,16 @@
       // Get form values
       const name = this.querySelector('input[placeholder="Name"]').value;
       const company = this.querySelector(
-        'input[placeholder="Company Name"]'
+        'input[placeholder="Company Name"]',
       ).value;
       const email = this.querySelector(
-        'input[placeholder="Email Address"]'
+        'input[placeholder="Email Address"]',
       ).value;
       const mobile = this.querySelector(
-        'input[placeholder="Mobile Number"]'
+        'input[placeholder="Mobile Number"]',
       ).value;
       const message = this.querySelector(
-        'textarea[placeholder="Message"]'
+        'textarea[placeholder="Message"]',
       ).value;
       const recaptcha = this.querySelector("#recaptcha").checked;
 
@@ -100,7 +103,7 @@
       // Show success message
       showAlert(
         "Thank you for contacting us! We will get back to you soon.",
-        "success"
+        "success",
       );
 
       // Reset form
@@ -150,7 +153,7 @@
   // ACCORDION AUTO-CLOSE (Why Us Section)
   // ==========================================
   const whyUsAccordions = document.querySelectorAll(
-    "#Why_Us .accordion-button"
+    "#Why_Us .accordion-button",
   );
   whyUsAccordions.forEach((button) => {
     button.addEventListener("click", function () {
@@ -267,7 +270,7 @@
               type: "OPEN_EXTERNAL_URL",
               url: this.href,
             },
-            "*"
+            "*",
           );
         }
       }
@@ -277,7 +280,7 @@
 
 // حدد جميع أزرار العناوين
 const strategyHeaders = document.querySelectorAll(
-  ".unifamtrade-strategy-header"
+  ".unifamtrade-strategy-header",
 );
 
 // أضف حدث النقر لكل زر
@@ -291,7 +294,7 @@ strategyHeaders.forEach((header) => {
 
     // تبديل الحالة (فتح/إغلاق)
     const isExpanded = strategyItem.classList.contains(
-      "unifamtrade-strategy-expanded"
+      "unifamtrade-strategy-expanded",
     );
 
     if (isExpanded) {
@@ -305,3 +308,11 @@ strategyHeaders.forEach((header) => {
     }
   });
 });
+
+/**
+ * ALFA HUBS - CUSTOM JAVASCRIPT
+ * @author Mohammed Sabry (Mohammedsabry13)
+ * @github https://github.com/Mohammedsabry13
+ * @copyright 2026 Mohammed Sabry. All rights reserved.
+ * Pure JavaScript with Bootstrap 5
+ */

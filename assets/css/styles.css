@@ -1,5 +1,13 @@
 @import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
 
+/*
+ * Gravity - Creative Digital Agency Template (styles.css)
+ * @author Mohammed Sabry (Mohammedsabry13)
+ * @github https://github.com/Mohammedsabry13
+ * @copyright 2026 Mohammed Sabry. All rights reserved.
+ */
+
+
 /* ========================================
    CSS VARIABLES
    ======================================== */
@@ -241,7 +249,7 @@ header.sticky-top {
   position: relative;
 }
 
-.hero-overlay > img {
+.hero-overlay>img {
   width: 100%;
   height: 70vh;
   position: absolute;
@@ -279,7 +287,7 @@ header.sticky-top {
   font-size: 1.25rem;
 }
 
-.start-journey p > span {
+.start-journey p>span {
   font-weight: 700;
 }
 
@@ -354,7 +362,7 @@ header.sticky-top {
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
 }
 
-.stage-icon-box > i {
+.stage-icon-box>i {
   color: white;
   font-size: 15px;
 }
@@ -616,22 +624,27 @@ header.sticky-top {
   left: 12.5%;
   width: 12.5%;
 }
+
 .segment-two-section {
   left: 25%;
   width: 12.5%;
 }
+
 .segment-three-section {
   left: 37.5%;
   width: 12.5%;
 }
+
 .segment-four-section {
   left: 50%;
   width: 12.5%;
 }
+
 .segment-five-section {
   left: 62.5%;
   width: 12.5%;
 }
+
 .segment-six-section {
   left: 75%;
   width: 12.5%;
@@ -658,21 +671,27 @@ header.sticky-top {
 .dot-position-one {
   left: 12.5%;
 }
+
 .dot-position-two {
   left: 25%;
 }
+
 .dot-position-three {
   left: 37.5%;
 }
+
 .dot-position-four {
   left: 50%;
 }
+
 .dot-position-five {
   left: 62.5%;
 }
+
 .dot-position-six {
   left: 75%;
 }
+
 .dot-position-seven {
   left: 87.5%;
 }
@@ -770,7 +789,7 @@ header.sticky-top {
   flex-wrap: wrap;
 }
 
-.strategy-title > .decorative_accent_bar {
+.strategy-title>.decorative_accent_bar {
   width: 165px;
   height: 17px;
   margin: 0 10px 0 0;
@@ -1239,6 +1258,7 @@ footer a:hover {
 
 /* Medium Devices (≥768px) */
 @media (min-width: 768px) {
+
   /* Customer Journey Display Toggle */
   .Customer_web {
     display: block !important;
@@ -1303,7 +1323,7 @@ footer a:hover {
     height: 45px;
   }
 
-  .stage-icon-box > i {
+  .stage-icon-box>i {
     font-size: 25px;
   }
 
@@ -1347,7 +1367,7 @@ footer a:hover {
     padding: 25px 35px;
   }
 
-  .stage-icon-box > i {
+  .stage-icon-box>i {
     font-size: 30px;
   }
 
@@ -1390,6 +1410,7 @@ footer a:hover {
 
 /* Extra Large Devices (≥1200px) */
 @media (min-width: 1200px) {
+
   /* Journey Main Wrapper */
   .journey-main-wrapper {
     max-width: 1180px;
@@ -1489,3 +1510,10 @@ footer a:hover {
     gap: 40px;
   }
 }
+
+/*
+ * Gravity - Creative Digital Agency Template (styles.css)
+ * @author Mohammed Sabry (Mohammedsabry13)
+ * @github https://github.com/Mohammedsabry13
+ * @copyright 2026 Mohammed Sabry. All rights reserved.
+ */

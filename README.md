@@ -12,6 +12,11 @@ A professional one-page corporate landing page for **Unifamtrade**, a Riyadh-bas
 
 ## ✨ Features
 
+---
+⚠️ This template was originally created by Mohammed Sabry
+If you use this, credit is required: github.com/Mohammedsabry13
+
+
 - **Sticky navbar** — smooth scroll links (Why Us, Services, Strategy, Contact) + "Start Here" CTA pill button
 - **Hero section** — fullscreen background image with wave shape bottom, "Your Gateway to Saudi Arabia" title, Logistics · Compliance · E-Commerce badge pill, and "Start Journey" CTA
 - **Features grid** — 4 feature cards with icons (Regulatory Compliance, 24/7 Support, Real-Time Tracking, Tailored Solutions)
